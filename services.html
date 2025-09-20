@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Mocwagole Passenger Transport</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a2e;
+            --accent: #16213e;
+            --neon-blue: #00d4ff;
+            --neon-purple: #8b5cf6;
+            --neon-pink: #f72585;
+            --neon-yellow: #ffd60a;
+            --neon-green: #00ff8c;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--primary);
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--neon-blue);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 10px 15px;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(45deg, rgba(0,212,255,0.1), rgba(0,255,140,0.1));
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0,212,255,0.3);
+        }
+
+        /* Hero Section */
+        .services-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(26, 26, 46, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23000"/><path d="M0 0L100 100" stroke="%2300d4ff" stroke-width="0.5"/><path d="M100 0L0 100" stroke="%2300d4ff" stroke-width="0.5"/></svg>');
+            background-size: cover;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .service-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            border-color: var(--neon-green);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--neon-blue), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-blue);
+        }
+
+        .service-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-green);
+        }
+
+        .service-description {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .service-features {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-features li::before {
+            content: '➢';
+            color: var(--neon-blue);
+            position: absolute;
+            left: 0;
+        }
+
+        .service-cta {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .service-cta:hover {
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        /* Safety Section */
+        .safety-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .safety-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+        }
+
+        .safety-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--neon-blue);
+            text-align: center;
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .safety-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .safety-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-green);
+        }
+
+        .safety-text {
+            font-size: 1.1rem;
+        }
+
+        /* Clients Section */
+        .clients-section {
+            margin-bottom: 5rem;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .client-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .client-item:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .client-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--neon-blue);
+        }
+
+        .client-service {
+            color: var(--neon-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .client-duration {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(26, 26, 46, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23000"/><path d="M0 0L100 100" stroke="%2300ff8c" stroke-width="0.3"/><path d="M100 0L0 100" stroke="%2300ff8c" stroke-width="0.3"/></svg>');
+            background-size: cover;
+            border-radius: 15px;
+            margin-bottom: 5rem;
+            border: 1px solid var(--neon-blue);
+        }
+
+        .cta-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(45deg, rgba(0,0,0,0.9), rgba(26,26,46,0.9));
+            border-top: 1px solid var(--neon-blue);
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-green), transparent);
+            animation: borderFlow 3s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .safety-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">MOCWAGOLE TRANSPORT</div>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="services.html" style="color: var(--neon-blue);">SERVICES</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="services-hero">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">OUR SERVICES</h1>
+            <p class="hero-subtitle">Comprehensive transport solutions tailored to your needs</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title fade-in">TRANSPORT SOLUTIONS</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🚌</div>
+                <h3 class="service-title">SHORT & LONG DISTANCE</h3>
+                <p class="service-description">Reliable transportation services for both short and long distance journeys with well-maintained vehicles.</p>
+                <ul class="service-features">
+                    <li>Intercity and interstate travel</li>
+                    <li>Comfortable, air-conditioned vehicles</li>
+                    <li>Flexible scheduling</li>
+                    <li>Experienced long-distance drivers</li>
+                    <li>Real-time tracking available</li>
+                </ul>
+                <a href="#contact" class="service-cta">REQUEST QUOTE</a>
+            </div>
+
+            <div class="service-card fade-in delay-1">
+                <div class="service-icon">🚗</div>
+                <h3 class="service-title">PRIVATE TRANSPORT</h3>
+                <p class="service-description">Exclusive private transport solutions for individuals and corporate clients.</p>
+                <ul class="service-features">
+                    <li>Executive and luxury vehicle options</li>
+                    <li>Discreet, professional service</li>
+                    <li>Airport transfers</li>
+                    <li>Event transportation</li>
+                    <li>Personalized itineraries</li>
+                </ul>
+                <a href="#contact" class="service-cta">BOOK NOW</a>
+            </div>
+
+            <div class="service-card fade-in delay-2">
+                <div class="service-icon">🎓</div>
+                <h3 class="service-title">SCHOOL LEARNER TRANSPORT</h3>
+                <p class="service-description">Safe and reliable transportation for students with specially trained drivers.</p>
+                <ul class="service-features">
+                    <li>Regular school routes</li>
+                    <li>Extra-mural activity transport</li>
+                    <li>Field trip services</li>
+                    <li>Child safety certified vehicles</li>
+                    <li>Parent communication system</li>
+                </ul>
+                <a href="#contact" class="service-cta">ENQUIRE</a>
+            </div>
+
+            <div class="service-card fade-in delay-3">
+                <div class="service-icon">⛏️</div>
+                <h3 class="service-title">MINING CONTRACTOR TRANSPORT</h3>
+                <p class="service-description">Specialized transport services for mining personnel and operations.</p>
+                <ul class="service-features">
+                    <li>Shift change transportation</li>
+                    <li>Remote site accessibility</li>
+                    <li>Heavy-duty vehicles</li>
+                    <li>Safety-compliant for mining sites</li>
+                    <li>24/7 availability</li>
+                </ul>
+                <a href="#contact" class="service-cta">GET STARTED</a>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🚶</div>
+                <h3 class="service-title">LOCAL PEDESTRIAN TRANSPORT</h3>
+                <p class="service-description">Community-focused transport services connecting local destinations.</p>
+                <ul class="service-features">
+                    <li>Community route services</li>
+                    <li>Affordable pricing</li>
+                    <li>Regular schedules</li>
+                    <li>Accessible vehicles</li>
+                    <li>Local area expertise</li>
+                </ul>
+                <a href="#contact" class="service-cta">LEARN MORE</a>
+            </div>
+
+            <div class="service-card fade-in delay-1">
+                <div class="service-icon">🏢</div>
+                <h3 class="service-title">CORPORATE TRANSPORT</h3>
+                <p class="service-description">Professional transport solutions for businesses and organizations.</p>
+                <ul class="service-features">
+                    <li>Employee shuttle services</li>
+                    <li>Client transportation</li>
+                    <li>Conference and event transport</li>
+                    <li>Dedicated account management</li>
+                    <li>Customized billing solutions</li>
+                </ul>
+                <a href="#contact" class="service-cta">CONTACT US</a>
+            </div>
+        </div>
+
+        <div class="safety-section fade-in">
+            <h2 class="safety-title">OUR SAFETY COMMITMENT</h2>
+            <div class="safety-grid">
+                <div class="safety-item">
+                    <div class="safety-icon">🛡️</div>
+                    <p class="safety-text">All drivers possess valid licenses with Professional Driving Permits</p>
+                </div>
+                <div class="safety-item">
+                    <div class="safety-icon">🔧</div>
+                    <p class="safety-text">Regular vehicle maintenance and compliance with National Road Traffic Requirements</p>
+                </div>
+                <div class="safety-item">
+                    <div class="safety-icon">🧪</div>
+                    <p class="safety-text">Routine alcohol and drug testing with zero tolerance policy</p>
+                </div>
+                <div class="safety-item">
+                    <div class="safety-icon">📋</div>
+                    <p class="safety-text">Daily vehicle inspections and safety briefings</p>
+                </div>
+                <div class="safety-item">
+                    <div class="safety-icon">🚦</div>
+                    <p class="safety-text">Strict adherence to all traffic laws and regulations</p>
+                </div>
+                <div class="safety-item">
+                    <div class="safety-icon">📞</div>
+                    <p class="safety-text">24/7 monitoring and immediate incident response protocols</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title fade-in">OUR CLIENTS</h2>
+        <div class="clients-section">
+            <div class="clients-grid">
+                <div class="client-item fade-in">
+                    <h3 class="client-name">Concor</h3>
+                    <p class="client-service">Staff Transport</p>
+                    <p class="client-duration">7 Years</p>
+                </div>
+                <div class="client-item fade-in delay-1">
+                    <h3 class="client-name">Department of Education</h3>
+                    <p class="client-service">Learner Transport</p>
+                    <p class="client-duration">10+ Years</p>
+                </div>
+                <div class="client-item fade-in delay-2">
+                    <h3 class="client-name">Raubex Infra</h3>
+                    <p class="client-service">Staff Transport</p>
+                    <p class="client-duration">2 Years</p>
+                </div>
+                <div class="client-item fade-in delay-3">
+                    <h3 class="client-name">BDM Management</h3>
+                    <p class="client-service">Staff Transport</p>
+                    <p class="client-duration">5 Years</p>
+                </div>
+                <div class="client-item fade-in">
+                    <h3 class="client-name">Zevoli</h3>
+                    <p class="client-service">Staff Transport</p>
+                    <p class="client-duration">4 Years</p>
+                </div>
+                <div class="client-item fade-in delay-1">
+                    <h3 class="client-name">AngloAmerican Kumba</h3>
+                    <p class="client-service">Staff Transport</p>
+                    <p class="client-duration">8 Years</p>
+                </div>
+                <div class="client-item fade-in delay-2">
+                    <h3 class="client-name">WBHO</h3>
+                    <p class="client-service">Staff Transport</p>
+                    <p class="client-duration">1 Year</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section fade-in">
+            <h2 class="cta-title">READY TO GET STARTED?</h2>
+            <p class="cta-text">Contact us today to discuss your transport needs. Our team will provide you with a customized solution that meets your requirements and budget.</p>
+            <a href="contact.html" class="cta-button">GET A FREE QUOTE</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo" style="font-size: 2rem;">MOCWAGOLE TRANSPORT</div>
+            <p style="margin: 1rem 0;">Excellence in Passenger Transportation</p>
+            
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <p>&c opy; 2024 Mocwagole Passenger Transport. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                CK Registration Number: 2014/217357/07 | Tax Number: 9645400160
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transition = 'opacity 0.8s ease';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Mocwagole Passenger Transport</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a2e;
+            --accent: #16213e;
+            --neon-blue: #00d4ff;
+            --neon-purple: #8b5cf6;
+            --neon-pink: #f72585;
+            --neon-yellow: #ffd60a;
+            --neon-green: #00ff8c;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--primary);
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--neon-blue);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 10px 15px;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(45deg, rgba(0,212,255,0.1), rgba(0,255,140,0.1));
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0,212,255,0.3);
+        }
+
+        /* Hero Section */
+        .about-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(26, 26, 46, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23000"/><path d="M0 0L100 100" stroke="%2300d4ff" stroke-width="0.5"/><path d="M100 0L0 100" stroke="%2300d4ff" stroke-width="0.5"/></svg>');
+            background-size: cover;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .about-text {
+            padding-right: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            border-radius: 10px;
+            height: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--neon-blue), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .about-image-placeholder {
+            font-size: 4rem;
+            opacity: 0.7;
+        }
+
+        /* Mission & Vision */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .mission-card, .vision-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-family: 'Orbitron', monospace;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .mission-card::before, .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+        }
+
+        /* Values */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .value-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-blue);
+        }
+
+        .value-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--neon-green);
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .member-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .member-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--neon-blue);
+        }
+
+        .member-role {
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(45deg, rgba(0,0,0,0.9), rgba(26,26,46,0.9));
+            border-top: 1px solid var(--neon-blue);
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-green), transparent);
+            animation: borderFlow 3s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-content, .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-text {
+                padding-right: 0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">MOCWAGOLE TRANSPORT</div>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html" style="color: var(--neon-blue);">ABOUT</a></li>
+                <li><a href="services.html">SERVICES</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">ABOUT MOCWAGOLE</h1>
+            <p class="hero-subtitle">Excellence in passenger transport since 2014</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <div class="container">
+        <section class="about-content fade-in">
+            <div class="about-text">
+                <h2 class="section-title">OUR STORY</h2>
+                <p>Mocwagole Passenger Transport was established in 2014 with a vision to provide exceptional transport services across South Africa. From our beginnings, we've focused on building long-term relationships with clients based on excellence, professionalism, and integrity.</p>
+                <p>We provide a one-stop service to customers, especially for fast track project implementation. Our key aspects include transportation, operating, and post-commissioning care, ensuring complete satisfaction for all our clients.</p>
+                <p>With years of experience in the industry, we've developed comprehensive knowledge for providing a wide range of services in the transport field. We are a young, vibrant, and committed transport company with the flexibility to attend to projects nationwide.</p>
+            </div>
+            <div class="about-image fade-in delay-1">
+                <div class="about-image-placeholder">🚌</div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mission-vision">
+            <div class="mission-card fade-in">
+                <h3>OUR MISSION</h3>
+                <p>To provide total quality, cost-effective and timely transport solutions while:</p>
+                <ul style="list-style-position: inside; margin-top: 1rem;">
+                    <li>Minimizing environmental impact</li>
+                    <li>Upholding professional integrity</li>
+                    <li>Developing and empowering our communities</li>
+                    <li>Continually improving employee well-being</li>
+                    <li>Working to the highest quality standards</li>
+                </ul>
+            </div>
+            <div class="vision-card fade-in delay-1">
+                <h3>OUR VISION</h3>
+                <p>To become a leading and highly successful transport company by prioritizing quality service at cost-effective prices. We strive to become partners with our clients through teamwork, support and friendly service for the long term.</p>
+                <p>Our strength lies in our experience managing transport, comprehensive industry knowledge, and commitment to excellence in all our operations.</p>
+            </div>
+        </section>
+
+        <!-- Values -->
+        <h2 class="section-title fade-in">OUR VALUES</h2>
+        <div class="values-grid">
+            <div class="value-card fade-in">
+                <div class="value-icon">🛡️</div>
+                <h3 class="value-title">INTEGRITY</h3>
+                <p>We uphold the highest ethical standards in all our operations and relationships.</p>
+            </div>
+            <div class="value-card fade-in delay-1">
+                <div class="value-icon">⭐</div>
+                <h3 class="value-title">EXCELLENCE</h3>
+                <p>We strive for continuous improvement in all aspects of our service delivery.</p>
+            </div>
+            <div class="value-card fade-in delay-2">
+                <div class="value-icon">🤝</div>
+                <h3 class="value-title">COMMITMENT</h3>
+                <p>We are dedicated to building long-term relationships with our clients.</p>
+            </div>
+            <div class="value-card fade-in delay-3">
+                <div class="value-icon">🌱</div>
+                <h3 class="value-title">SUSTAINABILITY</h3>
+                <p>We minimize environmental impact and contribute to community development.</p>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <h2 class="section-title fade-in">OUR TEAM</h2>
+        <div class="team-grid">
+            <div class="team-member fade-in">
+                <div class="member-image">BM</div>
+                <h3 class="member-name">Ben Mocwazole</h3>
+                <p class="member-role">Owner/Founder</p>
+                <p>With extensive experience in the transport industry, Ben leads our company with vision and dedication to excellence.</p>
+            </div>
+            <div class="team-member fade-in delay-1">
+                <div class="member-image">VS</div>
+                <h3 class="member-name">Veronic Mocwazole</h3>
+                <p class="member-role">Administration</p>
+                <p>Oversees daily operations and ensures smooth communication between all departments and clients.</p>
+            </div>
+            <div class="team-member fade-in delay-2">
+                <div class="member-image">DT</div>
+                <h3 class="member-name">Driving Team</h3>
+                <p class="member-role">Professional Drivers</p>
+                <p>Our team of certified drivers with PDP licenses ensures safe and reliable transportation for all our clients.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo" style="font-size: 2rem;">MOCWAGOLE TRANSPORT</div>
+            <p style="margin: 1rem 0;">Excellence in Passenger Transportation</p>
+            
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <p>&copy; 2024 Mocwagole Passenger Transport. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                CK Registration Number: 2014/217357/07 | Tax Number: 9645400160
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in elements on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transition = 'opacity 0.8s ease';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

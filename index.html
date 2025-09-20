@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mocwagole Passenger Transport - Reliable Transport Solutions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a2e;
+            --accent: #16213e;
+            --neon-blue: #00d4ff;
+            --neon-purple: #8b5cf6;
+            --neon-pink: #f72585;
+            --neon-yellow: #ffd60a;
+            --neon-green: #00ff8c;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--primary);
+            color: white;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: all 0.1s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .cursor-follower {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            transition: all 0.15s ease;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glitch Text Effect */
+        .glitch {
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            font-weight: 900;
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0 0 20px var(--neon-blue); }
+            25% { text-shadow: -2px 0 var(--neon-green), 2px 0 var(--neon-blue); }
+            50% { text-shadow: 2px 0 var(--neon-yellow), -2px 0 var(--neon-green); }
+            75% { text-shadow: 0 0 20px var(--neon-green); }
+        }
+
+        /* Holographic Navigation */
+        .nav-holo {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-3d {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px var(--neon-blue);
+            transform: perspective(1000px) rotateY(15deg);
+            transition: all 0.3s ease;
+        }
+
+        .logo-3d:hover {
+            transform: perspective(1000px) rotateY(-15deg) scale(1.1);
+            text-shadow: 0 0 50px var(--neon-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            background: linear-gradient(45deg, transparent, transparent);
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(45deg, rgba(0,212,255,0.1), rgba(0,255,140,0.1));
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0,212,255,0.3);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section with 3D Transform */
+        .hero-3d {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            perspective: 1000px;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            transform: translateZ(100px);
+            animation: heroFloat 6s ease-in-out infinite;
+            max-width: 800px;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateZ(100px) translateY(0px); }
+            50% { transform: translateZ(150px) translateY(-20px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hologram-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            transform: perspective(1000px) rotateX(15deg);
+            margin-top: 2rem;
+        }
+
+        .hologram-btn:hover {
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 50px var(--neon-blue), inset 0 0 50px rgba(0,212,255,0.1);
+            transform: perspective(1000px) rotateX(-15deg) scale(1.1);
+        }
+
+        .hologram-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .hologram-btn:hover::before {
+            left: 100%;
+        }
+
+        /* 3D Card Sections */
+        .section-3d {
+            padding: 100px 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section-title-3d {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px var(--neon-blue);
+            transform: perspective(1000px) rotateX(15deg);
+        }
+
+        /* Holographic Cards */
+        .holo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            perspective: 1000px;
+        }
+
+        .holo-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transform: rotateY(15deg);
+            transition: all 0.5s ease;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .holo-card:hover {
+            transform: rotateY(-15deg) translateZ(50px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 20px 40px rgba(0,212,255,0.2);
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--neon-blue), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .holo-card:hover::before {
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .holo-card::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: rgba(10, 10, 10, 0.9);
+            border-radius: 14px;
+            z-index: -1;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px var(--neon-blue);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .card-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+        }
+
+        .card-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Matrix Rain Effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Neon Statistics */
+        .stats-cyber {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-neon {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-green);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-neon:hover {
+            animation: neonGlow 1s ease-in-out;
+        }
+
+        @keyframes neonGlow {
+            0%, 100% { box-shadow: 0 0 5px var(--neon-green); }
+            50% { box-shadow: 0 0 30px var(--neon-green), 0 0 50px var(--neon-blue); }
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-yellow), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px var(--neon-yellow);
+        }
+
+        /* Experience Table */
+        .experience-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 3rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .experience-table th, .experience-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .experience-table th {
+            background: rgba(0, 212, 255, 0.1);
+            font-family: 'Orbitron', monospace;
+            color: var(--neon-blue);
+        }
+
+        .experience-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .experience-table tr:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        /* Contact Hologram */
+        .contact-holo {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-blue);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            position: relative;
+            transform: perspective(1000px) rotateX(10deg);
+            transition: all 0.5s ease;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-holo:hover {
+            transform: perspective(1000px) rotateX(-10deg) scale(1.02);
+            border-color: var(--neon-green);
+        }
+
+        .contact-item-cyber {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 3px solid var(--neon-blue);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item-cyber:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-left-width: 6px;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,212,255,0.2);
+        }
+
+        /* Footer Cyber */
+        .footer-cyber {
+            background: linear-gradient(45deg, rgba(0,0,0,0.9), rgba(26,26,46,0.9));
+            border-top: 1px solid var(--neon-blue);
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-green), transparent);
+            animation: borderFlow 3s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .glitch { font-size: 2.5rem; }
+            .nav-links { 
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.9);
+                padding: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .holo-grid { grid-template-columns: 1fr; }
+            .stats-cyber { grid-template-columns: repeat(2, 1fr); }
+            body { cursor: auto; }
+            .cursor, .cursor-follower { display: none; }
+            .section-title-3d { font-size: 2rem; }
+            .hero-content { padding: 0 1rem; }
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: loadingPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .fade-up:nth-child(1) { animation-delay: 0.1s; }
+        .fade-up:nth-child(2) { animation-delay: 0.2s; }
+        .fade-up:nth-child(3) { animation-delay: 0.3s; }
+        .fade-up:nth-child(4) { animation-delay: 0.4s; }
+        .fade-up:nth-child(5) { animation-delay: 0.5s; }
+        .fade-up:nth-child(6) { animation-delay: 0.6s; }
+        
+        /* Mission & Vision Section */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .mission-card, .vision-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-card h3, .vision-card h3 {
+            font-family: 'Orbitron', monospace;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .mission-card::before, .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+            animation: borderFlow 3s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-text">INITIALIZING TRANSPORT NETWORK...</div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Matrix Background Canvas -->
+    <canvas class="matrix-bg" id="matrix"></canvas>
+
+    <!-- Holographic Navigation -->
+    <nav class="nav-holo">
+        <div class="nav-container">
+            <div class="logo-3d">MOCWAGOLE TRANSPORT</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-text="HOME">HOME</a></li>
+                <li><a href="about.html" data-text="ABOUT">ABOUT</a></li>
+                <li><a href="services.html" data-text="SERVICES">SERVICES</a></li>
+                <li><a href="experience" data-text="EXPERIENCE">EXPERIENCE</a></li>
+                <li><a href="contact.html" data-text="CONTACT">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-3d">
+        <div class="hero-content">
+            <div class="hero-subtitle">RELIABLE TRANSPORT SOLUTIONS</div>
+            <h1 class="glitch">MOCWAGOLE PASSENGER TRANSPORT</h1>
+            <p style="font-size: 1.2rem; margin: 2rem 0; color: rgba(255,255,255,0.8);">
+                Providing excellence in transportation services with integrity, safety, and professionalism since 2014
+            </p>
+            <a href="#contact" class="hologram-btn">GET IN TOUCH</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-3d">
+        <h2 class="section-title-3d">ABOUT OUR COMPANY</h2>
+        
+        <div class="mission-vision">
+            <div class="mission-card fade-up">
+                <h3>OUR MISSION</h3>
+                <p>To provide total quality, cost-effective and timely transport solutions while minimizing environmental impact, upholding professional integrity, developing our communities, and continually improving employee well-being.</p>
+            </div>
+            
+            <div class="vision-card fade-up">
+                <h3>OUR VISION</h3>
+                <p>To become a leading and highly successful transport company by prioritizing quality service at cost-effective prices and building long-term partnerships with our clients through teamwork, support and friendly service.</p>
+            </div>
+        </div>
+        
+        <div class="stats-cyber">
+            <div class="stat-neon fade-up">
+                <div class="stat-number">2014</div>
+                <p>ESTABLISHED</p>
+            </div>
+            <div class="stat-neon fade-up">
+                <div class="stat-number">10+</div>
+                <p>YEARS EXPERIENCE</p>
+            </div>
+            <div class="stat-neon fade-up">
+                <div class="stat-number">100%</div>
+                <p>SAFETY COMMITMENT</p>
+            </div>
+            <div class="stat-neon fade-up">
+                <div class="stat-number">24/7</div>
+                <p>SERVICE AVAILABILITY</p>
+            </div>
+        </div>
+        
+        <div class="fade-up" style="margin-top: 4rem; text-align: center;">
+            <p>Mocwagole Passenger Transport provides a one-stop service to customers, especially for fast track project implementation. We are committed to long-term relationships with clients based on excellence, professionalism, honesty, and shared expertise.</p>
+            <p style="margin-top: 1rem;">We profess good management, dedicated leadership, integrity, efficiency and the use of appropriate technology to yield the most cost-effective results in all assignments.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-3d">
+        <h2 class="section-title-3d">OUR SERVICES</h2>
+        <div class="holo-grid">
+            <div class="holo-card fade-up">
+                <div class="card-content">
+                    <div>
+                        <div class="card-icon">🚌</div>
+                        <h3 class="card-title">SHORT & LONG DISTANCE</h3>
+                        <p>Reliable transportation services for both short and long distance journeys with well-maintained vehicles and professional drivers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="holo-card fade-up">
+                <div class="card-content">
+                    <div>
+                        <div class="card-icon">🚗</div>
+                        <h3 class="card-title">PRIVATE TRANSPORT</h3>
+                        <p>Exclusive private transport solutions for individuals and corporate clients with premium comfort and privacy.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="holo-card fade-up">
+                <div class="card-content">
+                    <div>
+                        <div class="card-icon">🎓</div>
+                        <h3 class="card-title">SCHOOL LEARNER TRANSPORT</h3>
+                        <p>Safe and reliable transportation for students with specially trained drivers and rigorous safety protocols.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="holo-card fade-up">
+                <div class="card-content">
+                    <div>
+                        <div class="card-icon">⛏️</div>
+                        <h3 class="card-title">MINING CONTRACTOR TRANSPORT</h3>
+                        <p>Specialized transport services for mining personnel with experience in remote locations and challenging environments.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="holo-card fade-up">
+                <div class="card-content">
+                    <div>
+                        <div class="card-icon">🚶</div>
+                        <h3 class="card-title">LOCAL PEDESTRIAN TRANSPORT</h3>
+                        <p>Community-focused transport services connecting local destinations with affordable and accessible options.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="holo-card fade-up">
+                <div class="card-content">
+                    <div>
+                        <div class="card-icon">🛡️</div>
+                        <h3 class="card-title">SAFETY & COMPLIANCE</h3>
+                        <p>Rigorous safety protocols, regular vehicle maintenance, and fully compliant drivers with Professional Driving Permits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-3d">
+        <h2 class="section-title-3d">OUR EXPERIENCE</h2>
+        
+        <div class="fade-up" style="text-align: center; margin-bottom: 3rem;">
+            <p>With years of experience in the transport industry, we have built strong relationships with reputable clients across various sectors.</p>
+        </div>
+        
+        <table class="experience-table fade-up">
+            <thead>
+                <tr>
+                    <th>CLIENT</th>
+                    <th>SCOPE</th>
+                    <th>DURATION</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Concor</td>
+                    <td>Staff Transport</td>
+                    <td>7 Years</td>
+                </tr>
+                <tr>
+                    <td>Department of Education</td>
+                    <td>Learner Transport</td>
+                    <td>10+ years</td>
+                </tr>
+                <tr>
+                    <td>Raubex Infra</td>
+                    <td>Staff Transport</td>
+                    <td>2 years</td>
+                </tr>
+                <tr>
+                    <td>BDM Management</td>
+                    <td>Staff Transport</td>
+                    <td>5 years</td>
+                </tr>
+                <tr>
+                    <td>Zevoli</td>
+                    <td>Staff Transport</td>
+                    <td>4 years</td>
+                </tr>
+                <tr>
+                    <td>AngloAmerican Kumba</td>
+                    <td>Staff Transport</td>
+                    <td>8 years</td>
+                </tr>
+                <tr>
+                    <td>WBHO</td>
+                    <td>Staff Transport</td>
+                    <td>1 Year</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-3d">
+        <h2 class="section-title-3d">CONTACT US</h2>
+        <div class="contact-holo">
+            <div class="contact-item-cyber">
+                <div style="margin-right: 1rem; font-size: 1.5rem;">📍</div>
+                <div>
+                    <strong>ADDRESS:</strong><br>
+                    33 Pendoring, Kathu, 8446
+                </div>
+            </div>
+            <div class="contact-item-cyber">
+                <div style="margin-right: 1rem; font-size: 1.5rem;">📱</div>
+                <div>
+                    <strong>PHONE:</strong><br>
+                    071 920 7163 / 078 116 8517
+                </div>
+            </div>
+            <div class="contact-item-cyber">
+                <div style="margin-right: 1rem; font-size: 1.5rem;">📠</div>
+                <div>
+                    <strong>FAX:</strong><br>
+                    053 723 1148
+                </div>
+            </div>
+            <div class="contact-item-cyber">
+                <div style="margin-right: 1rem; font-size: 1.5rem;">💌</div>
+                <div>
+                    <strong>EMAIL:</strong><br>
+                    MocwagolePassengerTransport@gmail.com<br>
+                    Veronic.Moc@gmail.com
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-cyber">
+        <p>&copy; 2024 MOCWAGOLE PASSENGER TRANSPORT | ALL RIGHTS RESERVED</p>
+        <p style="margin-top: 1rem; color: var(--neon-blue);">
+            "EXCELLENCE • INTEGRITY • PROFESSIONALISM"
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            CK Registration Number: 2014/217357/07 | Tax Number: 9645400160
+        </p>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+
+        // Hover effects for cursor
+        document.querySelectorAll('a, button, .holo-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursor.style.borderColor = '#00ff8c';
+                cursorFollower.style.background = '#00ff8c';
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.borderColor = '#00d4ff';
+                cursorFollower.style.background = '#00d4ff';
+            });
+        });
+
+        // Floating Particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            
+            const colors = ['#00d4ff', '#00ff8c', '#ffd60a'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.getElementById('particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 40000);
+        }
+
+        // Create particles continuously
+        setInterval(createParticle, 300);
+
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for(let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00d4ff';
+            ctx.font = fontSize + 'px monospace';
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Resize Matrix Canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
